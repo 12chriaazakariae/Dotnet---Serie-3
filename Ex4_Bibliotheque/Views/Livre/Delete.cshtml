@@ -1,0 +1,14 @@
+@model Ex4_Bibliotheque.Models.Livre
+@{
+    ViewData["Title"] = "Supprimer le livre";
+}
+
+<h2 class="text-danger mb-3">Supprimer le livre</h2>
+<div class="alert alert-warning">
+    Confirmer la suppression du livre <strong>@Model.Titre</strong> (@Model.Auteur) ?
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

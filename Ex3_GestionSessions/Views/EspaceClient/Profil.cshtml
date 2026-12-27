@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Mon Profil";
+    bool sessionVide = ViewBag.SessionVide == true;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        @if (sessionVide)
+        {
+            <div class="alert alert-warning shadow-sm">
+                <h4 class="alert-heading">Aucune session active</h4>
+                <p>Aucune information de visiteur n'est enregistrée dans votre session (session expirée ou non initialisée).</p>
+                <hr />
+                <a asp-action="Index" class="btn btn-primary">Saisir mes informations</a>
+            </div>
+        }
+        else
+        {
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Profil du visiteur</h4>
+                    <span class="badge bg-light text-dark">Visite n° @ViewBag.Visites</span>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-3">
+                        <dt class="col-sm-4">Nom mémorisé</dt>
+                        <dd class="col-sm-8 fw-bold">@ViewBag.Nom</dd>
+                        <dt class="col-sm-4">Adresse e-mail</dt>
+                        <dd class="col-sm-8">@ViewBag.Email</dd>
+                        <dt class="col-sm-4">Compteur de visites</dt>
+                        <dd class="col-sm-8"><span class="badge bg-primary fs-6">@ViewBag.Visites</span></dd>
+                        <dt class="col-sm-4">Identifiant de session</dt>
+                        <dd class="col-sm-8"><code>@ViewBag.SessionId</code></dd>
+                    </dl>
+
+                    <div class="d-flex gap-2">
+                        <a asp-action="Profil" class="btn btn-outline-primary">Actualiser (incrémenter les visites)</a>
+                        <form asp-action="Deconnexion" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-danger">Déconnexion</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

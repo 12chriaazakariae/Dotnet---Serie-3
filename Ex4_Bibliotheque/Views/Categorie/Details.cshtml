@@ -1,0 +1,24 @@
+@model Ex4_Bibliotheque.Models.Categorie
+@{
+    ViewData["Title"] = "Détails de la catégorie";
+}
+
+<h2 class="text-primary mb-3">Catégorie : @Model.Libelle</h2>
+<p>Livres rattachés (@Model.Livres.Count) :</p>
+@if (!Model.Livres.Any())
+{
+    <div class="alert alert-info">Aucun livre dans cette catégorie.</div>
+}
+else
+{
+    <ul class="list-group mb-3">
+        @foreach (var l in Model.Livres)
+        {
+            <li class="list-group-item d-flex justify-content-between">
+                <span><strong>@l.Titre</strong> — @l.Auteur</span>
+                <span class="badge @(l.Disponible ? "bg-success" : "bg-secondary")">@(l.Disponible ? "Disponible" : "Emprunté")</span>
+            </li>
+        }
+    </ul>
+}
+<a asp-action="Index" class="btn btn-secondary">Retour aux catégories</a>
