@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Accès refusé";
+}
+
+<div class="alert alert-danger shadow-sm p-4">
+    <h3 class="alert-heading">Accès refusé (403 Forbidden)</h3>
+    <p class="mb-3">
+        Vous êtes bien authentifié, mais votre rôle actuel ne dispose pas des autorisations nécessaires pour accéder à cette ressource
+        (action réservée au rôle <strong>Administrateur</strong>).
+    </p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-danger">Retour à l'accueil</a>
+</div>

@@ -1,0 +1,33 @@
+@model IEnumerable<GestionScolaire.Models.Filiere>
+@{
+    ViewData["Title"] = "Filières";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0" style="color:#17365d;">Filières de l'établissement</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Nouvelle filière</a>
+</div>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr><th>Nom</th><th>Description</th><th>Inscriptions</th><th class="text-center">Actions</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td class="fw-bold">@f.Nom</td>
+            <td>@(f.Description ?? "—")</td>
+            <td><span class="badge bg-primary">@f.Inscriptions.Count inscription(s)</span></td>
+            <td class="text-center text-nowrap">
+                <a asp-action="Details" asp-route-id="@f.Id" class="btn btn-sm btn-info text-white">Étudiants inscrits</a>
+                <a asp-action="Edit" asp-route-id="@f.Id" class="btn btn-sm btn-warning">Modifier</a>
+                @if (User.IsInRole("Administrateur"))
+                {
+                    <a asp-action="Delete" asp-route-id="@f.Id" class="btn btn-sm btn-danger">Supprimer</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

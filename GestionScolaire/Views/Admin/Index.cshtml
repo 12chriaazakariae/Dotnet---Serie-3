@@ -1,0 +1,33 @@
+@model GestionScolaire.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Tableau de bord Administrateur";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 style="color:#17365d;">Espace réservé aux Administrateurs</h2>
+    <span class="badge bg-warning text-dark fs-6">Rôle : Administrateur</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card text-center border-primary"><div class="card-body"><div class="fs-2 fw-bold text-primary">@Model.TotalEtudiants</div><div class="text-muted">Étudiants</div></div></div></div>
+    <div class="col-md-3"><div class="card text-center border-success"><div class="card-body"><div class="fs-2 fw-bold text-success">@Model.TotalFilieres</div><div class="text-muted">Filières</div></div></div></div>
+    <div class="col-md-3"><div class="card text-center border-info"><div class="card-body"><div class="fs-2 fw-bold text-info">@Model.TotalEnseignants</div><div class="text-muted">Enseignants</div></div></div></div>
+    <div class="col-md-3"><div class="card text-center border-warning"><div class="card-body"><div class="fs-2 fw-bold text-warning">@Model.TotalInscriptions</div><div class="text-muted">Inscriptions</div></div></div></div>
+</div>
+
+<h4 class="mb-3">Comptes enregistrés (ASP.NET Core Identity)</h4>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr><th>Nom complet</th><th>E-mail</th><th>Rôle(s)</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model.Utilisateurs)
+    {
+        <tr>
+            <td class="fw-semibold">@u.NomComplet</td>
+            <td>@u.Email</td>
+            <td><span class="badge @(u.Roles.Contains("Administrateur") ? "bg-warning text-dark" : "bg-info text-dark")">@u.Roles</span></td>
+        </tr>
+    }
+    </tbody>
+</table>

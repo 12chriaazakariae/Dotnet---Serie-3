@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="p-5 bg-light rounded border shadow-sm">
+    <h1 class="h2 fw-bold" style="color:#17365d;">Application de Gestion Scolaire</h1>
+    <p class="lead mb-4">
+        Plateforme ASP.NET Core MVC &amp; Entity Framework Core (SQL Server) centralisant la gestion des
+        <strong>étudiants</strong>, <strong>filières</strong>, <strong>enseignants</strong> et <strong>inscriptions</strong>,
+        sécurisée par <strong>ASP.NET Core Identity</strong> et la gestion des <strong>rôles</strong>.
+    </p>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="card h-100 border-primary"><div class="card-body"><h6 class="text-primary fw-bold">Étudiants</h6><p class="small mb-0">CRUD complet, validation, recherche par nom, e-mail et filière.</p></div></div></div>
+        <div class="col-md-3"><div class="card h-100 border-primary"><div class="card-body"><h6 class="text-primary fw-bold">Filières &amp; Inscriptions</h6><p class="small mb-0">Relation N-N via Inscription, chargement eager Include/ThenInclude.</p></div></div></div>
+        <div class="col-md-3"><div class="card h-100 border-primary"><div class="card-body"><h6 class="text-primary fw-bold">Enseignants</h6><p class="small mb-0">Gestion complète du corps enseignant et de ses spécialités.</p></div></div></div>
+        <div class="col-md-3"><div class="card h-100 border-primary"><div class="card-body"><h6 class="text-primary fw-bold">Sécurité &amp; Sessions</h6><p class="small mb-0">Identity, rôles Administrateur/Utilisateur, protection [Authorize].</p></div></div></div>
+    </div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-controller="Etudiant" asp-action="Index" class="btn btn-primary">Accéder aux étudiants</a>
+        <a asp-controller="Home" asp-action="EspaceMembre" class="btn btn-outline-secondary ms-2">Mon espace membre</a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Se connecter</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary ms-2">Créer un compte</a>
+    }
+</div>

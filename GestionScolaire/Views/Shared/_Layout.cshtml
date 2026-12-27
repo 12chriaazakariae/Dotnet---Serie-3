@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GestionScolaire</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark mb-4" style="background-color:#17365d;">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">GestionScolaire</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Etudiant" asp-action="Index">Étudiants</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Filiere" asp-action="Index">Filières</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Enseignant" asp-action="Index">Enseignants</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Inscription" asp-action="Index">Inscriptions</a></li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="EspaceMembre">Espace Membre</a></li>
+                        }
+                        @if (User.IsInRole("Administrateur"))
+                        {
+                            <li class="nav-item"><a class="nav-link text-warning fw-semibold" asp-controller="Admin" asp-action="Index">Administration</a></li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item me-2">
+                                <span class="badge @(User.IsInRole("Administrateur") ? "bg-warning text-dark" : "bg-info text-dark")">
+                                    @(User.IsInRole("Administrateur") ? "Administrateur" : "Utilisateur")
+                                </span>
+                            </li>
+                            <li class="nav-item me-3 text-light small">@User.Identity.Name</li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-light">Déconnexion</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item me-2"><a class="btn btn-sm btn-outline-light" asp-controller="Account" asp-action="Login">Connexion</a></li>
+                            <li class="nav-item"><a class="btn btn-sm btn-warning" asp-controller="Account" asp-action="Register">Inscription</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="border-top text-muted py-3 mt-4">
+        <div class="container small text-center">
+            GestionScolaire — ASP.NET Core MVC, Entity Framework Core &amp; Identity | EMSI 4IIR
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

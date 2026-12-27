@@ -1,0 +1,39 @@
+@model IEnumerable<GestionScolaire.Models.Enseignant>
+@{
+    ViewData["Title"] = "Enseignants";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0" style="color:#17365d;">Corps enseignant</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Nouvel enseignant</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-6"><input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Rechercher par nom ou spécialité..." /></div>
+    <div class="col-md-3"><button type="submit" class="btn btn-outline-primary">Rechercher</button> <a asp-action="Index" class="btn btn-outline-secondary">Reset</a></div>
+</form>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr><th>Nom &amp; Prénom</th><th>Spécialité</th><th>E-mail</th><th>Téléphone</th><th class="text-center">Actions</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var ens in Model)
+    {
+        <tr>
+            <td class="fw-semibold">@ens.Nom @ens.Prenom</td>
+            <td><span class="badge bg-info text-dark">@ens.Specialite</span></td>
+            <td>@ens.Email</td>
+            <td>@(ens.Telephone ?? "—")</td>
+            <td class="text-center text-nowrap">
+                <a asp-action="Details" asp-route-id="@ens.Id" class="btn btn-sm btn-info text-white">Détails</a>
+                <a asp-action="Edit" asp-route-id="@ens.Id" class="btn btn-sm btn-warning">Modifier</a>
+                @if (User.IsInRole("Administrateur"))
+                {
+                    <a asp-action="Delete" asp-route-id="@ens.Id" class="btn btn-sm btn-danger">Supprimer</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

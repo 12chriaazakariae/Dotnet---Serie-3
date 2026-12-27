@@ -1,0 +1,40 @@
+@model IEnumerable<GestionScolaire.Models.Inscription>
+@{
+    ViewData["Title"] = "Inscriptions";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0" style="color:#17365d;">Inscriptions étudiant / filière</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Nouvelle inscription</a>
+</div>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Étudiant</th>
+            <th>Filière</th>
+            <th>Année universitaire</th>
+            <th>Date d'inscription</th>
+            @if (User.IsInRole("Administrateur")) { <th class="text-center">Action</th> }
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var ins in Model)
+    {
+        <tr>
+            <td class="fw-semibold">@ins.Etudiant?.Nom @ins.Etudiant?.Prenom</td>
+            <td><span class="badge bg-primary">@ins.Filiere?.Nom</span> @ins.Filiere?.Description</td>
+            <td>@ins.AnneeUniversitaire</td>
+            <td>@ins.DateInscription.ToString("dd/MM/yyyy")</td>
+            @if (User.IsInRole("Administrateur"))
+            {
+                <td class="text-center">
+                    <form asp-action="Delete" asp-route-id="@ins.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
+                </td>
+            }
+        </tr>
+    }
+    </tbody>
+</table>

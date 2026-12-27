@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Espace Membre";
+}
+
+<h2 class="mb-3" style="color:#17365d;">Espace Utilisateur Connecté</h2>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">Informations de votre compte &amp; session</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Nom complet</dt>
+            <dd class="col-sm-8 fw-bold">@ViewBag.NomComplet</dd>
+            <dt class="col-sm-4">Adresse e-mail</dt>
+            <dd class="col-sm-8">@ViewBag.Email</dd>
+            <dt class="col-sm-4">Rôle(s) attribué(s)</dt>
+            <dd class="col-sm-8"><span class="badge bg-info text-dark">@ViewBag.Roles</span></dd>
+            <dt class="col-sm-4">Pages consultées (Session)</dt>
+            <dd class="col-sm-8"><span class="badge bg-success">@ViewBag.PagesConsultees</span></dd>
+            <dt class="col-sm-4">Dernière recherche étudiants (Session)</dt>
+            <dd class="col-sm-8">@ViewBag.DerniereRecherche</dd>
+        </dl>
+    </div>
+</div>

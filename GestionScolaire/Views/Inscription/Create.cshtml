@@ -1,0 +1,42 @@
+@model GestionScolaire.ViewModels.InscriptionCreateViewModel
+@{
+    ViewData["Title"] = "Nouvelle inscription";
+}
+
+<h2 class="mb-3" style="color:#17365d;">Affecter un étudiant à une filière</h2>
+<form asp-action="Create" method="post" class="card p-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="EtudiantId" class="form-label"></label>
+            <select asp-for="EtudiantId" asp-items="Model.Etudiants" class="form-select">
+                <option value="">-- Sélectionner un étudiant --</option>
+            </select>
+            <span asp-validation-for="EtudiantId" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="FiliereId" class="form-label"></label>
+            <select asp-for="FiliereId" asp-items="Model.Filieres" class="form-select">
+                <option value="">-- Sélectionner une filière --</option>
+            </select>
+            <span asp-validation-for="FiliereId" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="AnneeUniversitaire" class="form-label"></label>
+            <input asp-for="AnneeUniversitaire" class="form-control" placeholder="2026-2027" />
+            <span asp-validation-for="AnneeUniversitaire" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="DateInscription" class="form-label"></label>
+            <input asp-for="DateInscription" type="date" class="form-control" />
+            <span asp-validation-for="DateInscription" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">Enregistrer l'inscription</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

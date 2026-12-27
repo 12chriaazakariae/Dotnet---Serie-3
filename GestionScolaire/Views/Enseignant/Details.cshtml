@@ -1,0 +1,12 @@
+@model GestionScolaire.Models.Enseignant
+@{ ViewData["Title"] = "Détails de l'enseignant"; }
+<h2 class="mb-3" style="color:#17365d;">@Model.Prenom @Model.Nom</h2>
+<div class="card mb-3"><div class="card-body">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Spécialité</dt><dd class="col-sm-9">@Model.Specialite</dd>
+        <dt class="col-sm-3">E-mail</dt><dd class="col-sm-9">@Model.Email</dd>
+        <dt class="col-sm-3">Téléphone</dt><dd class="col-sm-9">@(Model.Telephone ?? "—")</dd>
+    </dl>
+</div></div>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

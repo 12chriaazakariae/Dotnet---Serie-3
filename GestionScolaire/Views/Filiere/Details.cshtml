@@ -1,0 +1,31 @@
+@model GestionScolaire.Models.Filiere
+@{
+    ViewData["Title"] = "Détails de la filière";
+}
+
+<h2 class="mb-2" style="color:#17365d;">Filière @Model.Nom</h2>
+<p class="text-muted mb-4">@Model.Description</p>
+
+<h5>Étudiants inscrits (@Model.Inscriptions.Count)</h5>
+@if (!Model.Inscriptions.Any())
+{
+    <div class="alert alert-info">Aucun étudiant inscrit dans cette filière.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark"><tr><th>Étudiant</th><th>E-mail</th><th>Année universitaire</th><th>Date d'inscription</th></tr></thead>
+        <tbody>
+        @foreach (var ins in Model.Inscriptions)
+        {
+            <tr>
+                <td class="fw-semibold">@ins.Etudiant?.Nom @ins.Etudiant?.Prenom</td>
+                <td>@ins.Etudiant?.Email</td>
+                <td>@ins.AnneeUniversitaire</td>
+                <td>@ins.DateInscription.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+<a asp-action="Index" class="btn btn-secondary">Retour aux filières</a>

@@ -1,0 +1,77 @@
+@model IEnumerable<GestionScolaire.Models.Etudiant>
+@{
+    ViewData["Title"] = "Liste des étudiants";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0" style="color:#17365d;">Liste des étudiants</h2>
+        <small class="text-muted">
+            Session active : @ViewBag.PagesConsultees page(s) consultée(s)
+            @if (ViewBag.DerniereRecherche != null) { <span>| Dernière recherche : <strong>@ViewBag.DerniereRecherche</strong></span> }
+        </small>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ Nouvel étudiant</a>
+</div>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4 p-3 bg-light rounded border align-items-end">
+    <div class="col-md-5">
+        <label class="form-label small fw-bold">Recherche par nom, prénom ou e-mail</label>
+        <input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Ex : Chriaa, emsi.ma..." />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label small fw-bold">Filtrer par filière</label>
+        <select name="filiereId" asp-items="ViewBag.Filieres" class="form-select">
+            <option value="">-- Toutes les filières --</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-outline-primary w-100">Rechercher</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Nom &amp; Prénom</th>
+            <th>E-mail</th>
+            <th>Téléphone</th>
+            <th>Date naissance</th>
+            <th>Inscriptions / Filières</th>
+            <th class="text-center">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var e in Model)
+    {
+        <tr>
+            <td class="fw-semibold">@e.Nom @e.Prenom</td>
+            <td>@e.Email</td>
+            <td>@(e.Telephone ?? "—")</td>
+            <td>@e.DateNaissance.ToString("dd/MM/yyyy")</td>
+            <td>
+                @if (e.Inscriptions.Any())
+                {
+                    foreach (var ins in e.Inscriptions)
+                    {
+                        <span class="badge bg-primary me-1">@ins.Filiere?.Nom (@ins.AnneeUniversitaire)</span>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted small">Aucune inscription</span>
+                }
+            </td>
+            <td class="text-center text-nowrap">
+                <a asp-action="Details" asp-route-id="@e.Id" class="btn btn-sm btn-info text-white">Détails</a>
+                <a asp-action="Edit" asp-route-id="@e.Id" class="btn btn-sm btn-warning">Modifier</a>
+                @if (User.IsInRole("Administrateur"))
+                {
+                    <a asp-action="Delete" asp-route-id="@e.Id" class="btn btn-sm btn-danger">Supprimer</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
